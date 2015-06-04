@@ -7,7 +7,7 @@
 
 Name:           %{?scl_prefix}%{pkg_name}
 Version:        1.0
-Release:        0.14.a7.6%{?dist}
+Release:        0.14.a7.10%{?dist}
 Epoch:          0
 Summary:        Plexus Bsh component factory
 License:        MIT
@@ -21,7 +21,7 @@ Source3:	plexus-bsh-factory-license.txt
 Patch1:         %{pkg_name}-encodingfix.patch
 Patch2:         0001-Migrate-to-plexus-containers-container-default.patch
 
-BuildRequires:  %{?scl_prefix}maven-local
+BuildRequires:  %{?scl_prefix_java_common}maven-local
 BuildRequires:  %{?scl_prefix}mvn(bsh:bsh)
 BuildRequires:  %{?scl_prefix}mvn(classworlds:classworlds)
 BuildRequires:  %{?scl_prefix}mvn(org.codehaus.plexus:plexus-container-default)
@@ -61,12 +61,26 @@ set -e -x
 %{?scl:EOF}
 
 %files -f .mfiles
+%dir %{_mavenpomdir}/plexus
+%dir %{_javadir}/plexus
 %doc plexus-bsh-factory-license.txt
 
 %files javadoc -f .mfiles-javadoc
 %doc plexus-bsh-factory-license.txt
 
 %changelog
+* Fri Jan 16 2015 Michal Srb <msrb@redhat.com> - 0:1.0-0.14.a7.10
+- Fix directory ownership
+
+* Thu Jan 15 2015 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:1.0-0.14.a7.9
+- Rebuild to fix provides
+
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 0:1.0-0.14.a7.8
+- Mass rebuild 2015-01-13
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 0:1.0-0.14.a7.7
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:1.0-0.14.a7.6
 - Mass rebuild 2014-05-26
 
